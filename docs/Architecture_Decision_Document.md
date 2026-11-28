@@ -1,7 +1,6 @@
 # 🏛️ AI-PMS Metro Rail Project: RAG Architecture Decision Document (ADD)
 
-**Author:** Nishitha  
-**Role:** Advanced RAG Ingestion Engineering  
+**Author:*Role:** Advanced RAG Ingestion Engineering  
 **Bootcamp Phase:** Day 10 — Architecture Design Review (Week 2)  
 **Status:** Approved for Review  
 
@@ -100,7 +99,7 @@ graph TB
     subgraph Output & Compliance Audit Layer
         AnsGen --> APIResponse[POST /query JSON Output]
         AnsGen -->|Audit Record| DB_Audit[Layer 4 Audit Ledger]
-        AnsGen -->|Audit Record| LocalAudit[JSON File audit_events_ledger_Nishitha.json]
+        AnsGen -->|Audit Record| LocalAudit[JSON File audit_events_ledger_.json]
     end
 
     classDef api fill:#4a69bd,stroke:#1e3c72,stroke-width:2px,color:#fff;

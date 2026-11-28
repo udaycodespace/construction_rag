@@ -1,6 +1,5 @@
 # 🌐 DMRC Metro Project: FastAPI Integration Demo Report
-**Author:** Nishitha  
-**Role:** Advanced RAG Ingestion Engineering  
+**Author:*Role:** Advanced RAG Ingestion Engineering  
 **Bootcamp Phase:** Day 10 — FastAPI Service Integration & Live Demo (Week 2)  
 **Status:** All 10 Live Demo Queries Evaluated Successfully  
 
@@ -140,7 +139,7 @@ Insufficient data to answer this query.
 
 ## 📜 Verified CDM Layer 4 Audit Trail
 Every single API request has been automatically validated, isolated by tenant, and logged to the central audit ledger.
-Below is a verified slice from the local JSON ledger `experiments/results/audit_events_ledger_Nishitha.json` after running this live demo:
+Below is a verified slice from the local JSON ledger `experiments/results/audit_events_ledger_.json` after running this live demo:
 
 ```json
 [
@@ -153,7 +152,7 @@ Below is a verified slice from the local JSON ledger `experiments/results/audit_
       "84",
       "105"
     ],
-    "final_answer": "Based on the provided context chunks, the active water seepage issue detected in Station B cavern ceiling is related to water ingress in the concrete segment joints of the station cavern ceiling. This issue is directly impacting the installation of cable trays and fire alarm wiring.\n\nSource: [CORRESPONDENCE LET] File: let_004_station_cavern_seepage_Nishitha.txt, Chunk 3 [NCR DATASET] ID: DMRC-0056.\n\nAdditionally, this issue was reported in a Non-Conformance Report (NCR) issued by NCR, which is referenced as NCR-0056. \n\nSource: [NCR DATASET] ID: DMRC-0056.\n\nThe issue was also discussed in a correspondence letter dated 2026-05-14, where the Resident Engineer, Ganga, from Energy Kernel, reported the issue to the Waterproofing Subcontractor, Simhadri.\n\nSource: [CORRESPONDENCE LET] File: let_004_station_cavern_seepage_Nishitha.txt, Chunk 1.",
+    "final_answer": "Based on the provided context chunks, the active water seepage issue detected in Station B cavern ceiling is related to water ingress in the concrete segment joints of the station cavern ceiling. This issue is directly impacting the installation of cable trays and fire alarm wiring.\n\nSource: [CORRESPONDENCE LET] File: let_004_station_cavern_seepage_.txt, Chunk 3 [NCR DATASET] ID: DMRC-0056.\n\nAdditionally, this issue was reported in a Non-Conformance Report (NCR) issued by NCR, which is referenced as NCR-0056. \n\nSource: [NCR DATASET] ID: DMRC-0056.\n\nThe issue was also discussed in a correspondence letter dated 2026-05-14, where the Resident Engineer, Ganga, from Energy Kernel, reported the issue to the Waterproofing Subcontractor, Simhadri.\n\nSource: [CORRESPONDENCE LET] File: let_004_station_cavern_seepage_.txt, Chunk 1.",
     "latency_ms": 18765.692949295044
   }
 ]

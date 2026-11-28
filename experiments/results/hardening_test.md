@@ -1,6 +1,5 @@
 # 🛡️ DMRC Metro Project: Production Hardening Test Report
-**Author:** Nishitha  
-**Role:** Advanced RAG Ingestion Engineering  
+**Author:*Role:** Advanced RAG Ingestion Engineering  
 **Bootcamp Phase:** Day 9 — Production Hardening & Security (Week 2)  
 **Status:** All Hardening Standards Verified  
 

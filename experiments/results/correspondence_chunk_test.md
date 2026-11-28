@@ -1,6 +1,5 @@
 # 📧 DMRC Metro Project: Correspondence Chunker Test Report
-**Author:** Nishitha  
-**Role:** Advanced RAG Ingestion Engineering  
+**Author:*Role:** Advanced RAG Ingestion Engineering  
 **Bootcamp Phase:** Day 6 — Domain Chunkers (Week 2)  
 **Status:** Verification Successful  
 

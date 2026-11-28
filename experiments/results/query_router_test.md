@@ -1,6 +1,5 @@
 # 🚦 DMRC Metro Project: LLM Query Router Test Report
-**Author:** Nishitha  
-**Role:** Advanced RAG Ingestion Engineering  
+**Author:*Role:** Advanced RAG Ingestion Engineering  
 **Bootcamp Phase:** Day 7 — GraphRAG & Query Router (Week 2)  
 **Classification Accuracy:** `100.0%`  
 **Average Classification Latency:** `936.05ms`  

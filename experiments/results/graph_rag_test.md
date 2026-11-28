@@ -1,6 +1,5 @@
 # 🕸️ DMRC Metro Project: GraphRAG Systems Taxonomy Evaluation Report
-**Author:** Nishitha  
-**Role:** Advanced RAG Ingestion Engineering  
+**Author:*Role:** Advanced RAG Ingestion Engineering  
 **Date:** May 20, 2026  
 **Syllabus Target:** Day 7 — GraphRAG Prototype & Matrix Ingestion  
 **Average Graph Traversal Latency:** `14.60ms`  
