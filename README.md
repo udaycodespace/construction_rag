@@ -83,6 +83,7 @@ You need Python 3.12+ and Docker.
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+cp .env.example .env            # then fill in your keys
 
 # 2. Database
 docker compose up -d
@@ -92,9 +93,7 @@ python scripts/reinit_db.py
 uvicorn src.api.main:app --reload
 ```
 
-Create a `.env` first:
-
-| Variable | Required | Description |
+| `.env` variable | Required | Description |
 | :--- | :--- | :--- |
 | `POSTGRES_URL` | Yes | e.g. `postgresql://user:password@localhost:5432/db` |
 | `GROQ_API_KEY` | Yes | First LLM provider |
@@ -115,7 +114,16 @@ curl -X POST http://localhost:8000/query \
 
 `entity_type_filter` is an optional string in the body that limits results to one document type.
 
-Run the tests with `python -m pytest tests/ -v`.
+**Run with Docker instead:**
+
+```bash
+docker build -t construction-rag .
+docker run -p 8000:8000 --env-file .env construction-rag
+```
+
+The container needs a reachable PostgreSQL, set through `POSTGRES_URL`.
+
+**Tests:** `python -m pytest tests/ -v`
 
 > [!WARNING]
 > API keys are checked against an in-memory dictionary. That is fine for development, but not for production.
@@ -123,17 +131,25 @@ Run the tests with `python -m pytest tests/ -v`.
 ## Project Structure
 
 ```text
-src/
-├── agents/      # LangGraph orchestration and query routing
-├── api/         # FastAPI app and routes
-├── chunkers/    # Per-document-type splitting
-├── core/        # DB, LLM, pipeline and security
-├── evals/       # Evaluation metrics
-└── utils/       # Config and environment
-scripts/         # dev, evaluation, experiments, ingest, migration
-data/            # Synthetic sample documents
-docs/            # Decisions and planning guides
-tests/           # Unit and integration tests
+.
+├── src/
+│   ├── agents/        # LangGraph orchestration and query routing
+│   ├── api/           # FastAPI app and routes
+│   ├── chunkers/      # Per-document-type splitting
+│   ├── core/          # DB, LLM, pipeline and security
+│   ├── evals/         # Evaluation metrics
+│   └── utils/         # Config and environment
+├── scripts/           # dev, evaluation, experiments, ingest, migration
+├── evaluation/        # Evaluation runs
+├── experiments/       # Experiment logs
+├── data/              # Synthetic sample documents
+├── docs/              # Decisions and planning guides
+├── tests/             # Unit and integration tests
+├── assets/            # README images
+├── Dockerfile
+├── docker-compose.yml # PostgreSQL + pgvector
+├── .env.example
+└── requirements.txt
 ```
 
 ## Performance
@@ -150,16 +166,10 @@ Retrieval takes tens of milliseconds at p95 (embedding ~2.8 ms, keyword search ~
 
 ## Contributors 👥
 
-<div align="center">
+<p align="center">
+  <a href="https://github.com/udaycodespace"><img src="assets/contrib-uday.svg" width="32%" alt="Uday, setup and mentor"></a>
+  <a href="https://github.com/donthi-nishitha-4"><img src="assets/contrib-nishitha.svg" width="32%" alt="Nishitha, core developer"></a>
+  <a href="https://github.com/balacsegprec"><img src="assets/contrib-bala.svg" width="32%" alt="Bala Sir, mentor and guide"></a>
+</p>
 
-<a href="https://github.com/udaycodespace"><img src="https://github.com/udaycodespace.png?size=100" width="60" height="60" alt="udaycodespace" title="udaycodespace"/></a>
-<a href="https://github.com/donthi-nishitha-4"><img src="https://github.com/donthi-nishitha-4.png?size=100" width="60" height="60" alt="donthi-nishitha-4" title="donthi-nishitha-4"/></a>
-<a href="https://github.com/balacsegprec"><img src="https://github.com/balacsegprec.png?size=100" width="60" height="60" alt="balacsegprec" title="balacsegprec"/></a>
-
-**[udaycodespace](https://github.com/udaycodespace)**: initial setup, Docker, Windows and Ubuntu support, mentor<br>
-**[donthi-nishitha-4](https://github.com/donthi-nishitha-4)**: core developer, built everything after the initial phase<br>
-**[balacsegprec](https://github.com/balacsegprec)**: mentor and project guide
-
-Thank you for making construction_rag better. 💙
-
-</div>
+<p align="center">Thank you for making construction_rag better. 💙</p>
